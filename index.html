@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Love Percentage Calculator</title>
+<style>
+    body { font-family: Arial, sans-serif; background: linear-gradient(135deg, #ff9a9e, #fad0c4); text-align: center; padding: 50px; }
+    h1 { color: white; text-shadow: 2px 2px 5px rgba(0,0,0,0.2); }
+    input { padding: 10px; margin: 10px; border: none; border-radius: 5px; width: 200px; font-size: 16px; }
+    button { background-color: #ff4d6d; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; font-size: 16px; }
+    button:hover { background-color: #ff1f4d; }
+    .result { margin-top: 20px; font-size: 24px; color: white; font-weight: bold; }
+    .heart { font-size: 50px; animation: beat 1s infinite; }
+    @keyframes beat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.3); } }
+</style>
+</head>
+<body>
+
+<h1>💖 Love Percentage Calculator 💖</h1>
+
+<input type="text" id="name1" placeholder="Your Name">
+<input type="text" id="name2" placeholder="Partner's Name">
+<br>
+<button onclick="calculateLove()">Check Love %</button>
+
+<div class="result" id="result"></div>
+<div class="heart" id="heart">❤️</div>
+
+<script>
+function calculateLove() {
+    let name1 = document.getElementById("name1").value.trim();
+    let name2 = document.getElementById("name2").value.trim();
+
+    if (name1 === "" || name2 === "") {
+        document.getElementById("result").innerHTML = "Please enter both names!";
+        return;
+    }
+
+    let loveScore = Math.floor(Math.random() * 101); 
+
+    let message = "";
+    if (loveScore > 80) message = "💘 You are a match made in heaven!";
+    else if (loveScore > 50) message = "💖 You have good chemistry!";
+    else message = "💔 It might take some work!";
+
+    document.getElementById("result").innerHTML = `${name1} ❤️ ${name2} = ${loveScore}%<br>${message}`;
+
+    // Save to database
+    fetch("save.php", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: `name1=${encodeURIComponent(name1)}&name2=${encodeURIComponent(name2)}&score=${loveScore}`
+    });
+}
+</script>
+
+</body>
+</html>
